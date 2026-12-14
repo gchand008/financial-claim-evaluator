@@ -1,0 +1,22 @@
+{
+  "description": "Hand-labeled synthetic examples, not real company data or an independent benchmark.",
+  "base_fact": {"entity_id": "company:A", "metric": "revenue", "period": "FY2025", "currency": "USD", "amount": "1200000", "scale": 0, "source_id": "filing:A"},
+  "cases": [
+    {"name": "exact match", "claim": {}, "evidence": [{}], "expected": "supported"},
+    {"name": "millions equal units", "claim": {"amount": "1.2", "scale": 6}, "evidence": [{}], "expected": "supported"},
+    {"name": "thousands equal millions", "claim": {"amount": "1.2", "scale": 6}, "evidence": [{"amount": "1200", "scale": 3}], "expected": "supported"},
+    {"name": "billions equal millions", "claim": {"amount": "1", "scale": 9}, "evidence": [{"amount": "1000", "scale": 6}], "expected": "supported"},
+    {"name": "zero across scales", "claim": {"amount": "0", "scale": 9}, "evidence": [{"amount": "0.00"}], "expected": "supported"},
+    {"name": "negative amounts", "claim": {"amount": "-1.2", "scale": 6}, "evidence": [{"amount": "-1200000"}], "expected": "supported"},
+    {"name": "source absent", "claim": {}, "evidence": [{"source_id": "filing:B"}], "expected": "missing_evidence"},
+    {"name": "different entity", "claim": {}, "evidence": [{"entity_id": "company:B"}], "expected": "incomparable"},
+    {"name": "entity IDs are case-sensitive", "claim": {}, "evidence": [{"entity_id": "company:a"}], "expected": "incomparable"},
+    {"name": "different period", "claim": {}, "evidence": [{"period": "FY2024"}], "expected": "incomparable"},
+    {"name": "different currency", "claim": {}, "evidence": [{"currency": "EUR"}], "expected": "incomparable"},
+    {"name": "different metric", "claim": {}, "evidence": [{"metric": "profit"}], "expected": "incomparable"},
+    {"name": "wrong amount", "claim": {}, "evidence": [{"amount": "1.3", "scale": 6}], "expected": "contradicted"},
+    {"name": "conflicting evidence", "claim": {}, "evidence": [{}, {"amount": "1.3", "scale": 6}], "expected": "conflicting_evidence"},
+    {"name": "other source ignored", "claim": {}, "evidence": [{"source_id": "filing:B", "amount": "7"}, {}], "expected": "supported"},
+    {"name": "normalized labels", "claim": {}, "evidence": [{"metric": " Revenue ", "period": "fy2025", "currency": "usd"}], "expected": "supported"}
+  ]
+}

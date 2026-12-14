@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare financial claims · gchand008</title>
+<link rel="stylesheet" href="styles.css">
+<script src="evaluator.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header shell"><a class="brand" href="index.html">gchand008</a><nav aria-label="Main"><a href="financial-claim-evaluator.html">Case study</a></nav></header>
+<main id="main" class="shell">
+<h1>Compare a financial claim</h1>
+<p>Compare two structured records with exact amounts and filing context. The example is synthetic.</p>
+<p>This experimental preview runs in your browser. The result depends on the information supplied. The evaluator does not retrieve or authenticate filings. Independent accuracy validation is pending.</p>
+<form id="comparison">
+<div class="demo-grid">
+<fieldset><legend>Claim</legend><div id="claim-fields"></div></fieldset>
+<fieldset><legend>Evidence</legend><div id="evidence-fields"></div></fieldset>
+</div>
+<button type="submit">Compare records</button>
+</form>
+<section aria-labelledby="result-heading" class="result-panel">
+<h2 id="result-heading">Result</h2>
+<p id="result" role="status" aria-live="polite">Enter the records and select Compare records.</p>
+</section>
+</main>
+</body></html>

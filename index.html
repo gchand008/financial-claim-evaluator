@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Engineering portfolio focused on AI evaluation and financial data.">
+  <title>gchand008 | Engineering portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="index.html" aria-current="page">gchand008</a>
+    <nav aria-label="Main">
+      <a href="#work">Selected work</a>
+    </nav>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero" aria-labelledby="intro">
+      <h1 id="intro">AI evaluation for financial data</h1>
+      <p class="lede">A portfolio of engineering work on evidence matching, numerical checks, and reproducible tests.</p>
+    </section>
+
+    <section id="work" class="work-section" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <article class="feature" aria-labelledby="project-title">
+        <div class="feature-copy">
+          <p class="label">Python prototype</p>
+          <h3 id="project-title">Financial claim evaluator</h3>
+          <p>Check whether a structured financial claim agrees with records from its cited source. The evaluator matches the reporting context before comparing amounts and reports why a comparison succeeds or fails.</p>
+          <a class="button" href="financial-claim-evaluator.html">Read the case study</a>
+        </div>
+        <div class="feature-detail">
+          <h4>Comparison rules</h4>
+          <ol>
+            <li>Find records from the cited source.</li>
+            <li>Match entity, metric, period, and currency.</li>
+            <li>Normalize explicit scale and compare amounts exactly.</li>
+          </ol>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

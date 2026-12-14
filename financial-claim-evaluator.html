@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A case study on deterministic comparison of structured financial claims.">
+  <title>Financial claim evaluator | gchand008</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="index.html">gchand008</a>
+    <nav aria-label="Main">
+      <a href="index.html#work">Selected work</a>
+    </nav>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <article class="case-study">
+      <header class="hero">
+        <h1>Financial claim evaluator</h1>
+        <p class="lede">A number can match while the company, reporting period, or citation is wrong. This local Python prototype checks that context before comparing amounts.</p>
+      </header>
+
+      <p><a class="button" href="demo.html">Try the demonstration</a></p>
+      <div class="case-grid">
+        <section aria-labelledby="comparison">
+          <h2 id="comparison">How the comparison works</h2>
+          <p>The evaluator filters supplied records to the cited source, then checks the entity, metric, period, and currency. It compares finite decimal amounts exactly after applying an explicit scale for units, thousands, millions, or billions.</p>
+          <p>For example, USD 1.2 million and USD 1,200,000 agree if both records describe the same entity, metric, period, and cited source. A record for a different period is incomparable even when the amounts agree.</p>
+        </section>
+
+        <section class="result-panel" aria-labelledby="outcomes">
+          <h2 id="outcomes">Evaluator outcomes</h2>
+          <dl>
+            <dt>Supported</dt>
+            <dd>Comparable evidence agrees with the claim.</dd>
+            <dt>Contradicted</dt>
+            <dd>Consistent comparable evidence gives a different amount.</dd>
+            <dt>Conflicting evidence</dt>
+            <dd>Comparable records disagree with one another.</dd>
+            <dt>Missing evidence</dt>
+            <dd>No supplied record matches the cited source.</dd>
+            <dt>Incomparable</dt>
+            <dd>The cited source has records, but none match the claim context.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="verification">
+          <h2 id="verification">Local verification</h2>
+          <p>The evaluator includes automated tests for its comparison logic. The command-line runner reproduced all 16 expected synthetic outcomes and writes a JSON report with the input hash, expected and actual statuses, and comparison reasons.</p>
+        </section>
+
+        <section aria-labelledby="limits">
+          <h2 id="limits">Scope and limitations</h2>
+          <p>Inputs are already structured. The evaluator cannot extract facts from documents or authenticate sources. The hand-labeled synthetic cases measure agreement with the supplied labels. Accuracy on real filings and independent benchmark performance remain unverified.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
