@@ -17,3 +17,7 @@ The Python v3 evaluator is included as the reference implementation. Run `python
 ## Public preview
 
 The interactive demonstration is available at https://gchand008.github.io/financial-claim-evaluator/demo.html.
+
+## Public annual-report example
+
+Run `python examples/microsoft-fy2023.py` with Python 3.10 or newer. Microsoft reported FY2023 revenue of $211,915 million in its [2023 annual report](https://www.microsoft.com/investor/reports/ar23/index.html). The example compares a supplied $211.915 billion claim and a $212 billion claim to that evidence. Exact comparison supports the former and marks the latter contradicted. A rounded claim may be acceptable under an explicit rounding rule, which this exact-comparison example does not apply. The evaluator does not retrieve or authenticate the filing.
